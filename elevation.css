@@ -58,7 +58,7 @@
  text-decoration:none;
 }
 :root[data-theme] :is(button:not(.ms-name-surprise),.ms-button,.ms-outline-button,.ms-resume,.ms-icon-button,.ms-record-document,.ms-credential-link,.ms-project-link,.ms-social-links a,.ms-mobile-menu>summary):hover {
- background:#35F7A2 !important;
+ background:#4CC9FF !important;
  color:#0A0A0B !important;
 }
 :root[data-theme] :is(.ms-record-document,.ms-credential-link,.ms-project-link,.ms-social-links a,.ms-text-button) { padding:10px 18px; min-height:44px; }

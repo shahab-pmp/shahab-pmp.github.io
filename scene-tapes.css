@@ -1,7 +1,7 @@
 /* A single, calm brand ribbon replaces the overlapping caution strips. */
 main>section.ms-tape-section { padding-block:28px 12px; overflow:hidden; background:var(--reference-panel); }
 .ms-scene-tapes { position:relative; height:172px; overflow:clip; border:0; padding:0; }
-.ms-scene-tape { position:absolute; left:32px; right:32px; top:8px; width:auto; height:80px; display:flex; align-items:center; overflow:hidden; border:0; border-radius:999px; color:#0A0A0B; background:#14F590; box-shadow:0 8px 20px #0A0A0B14; }
+.ms-scene-tape { position:absolute; left:32px; right:32px; top:8px; width:auto; height:80px; display:flex; align-items:center; overflow:hidden; border:0; border-radius:999px; color:#0A0A0B; background:#00b5ff; box-shadow:0 8px 20px #0A0A0B14; }
 .ms-tape-track { display:flex; width:max-content; flex-shrink:0; animation:ms-tape-travel 60s linear infinite; animation-play-state:paused; will-change:transform; }
 .ms-tape-group { display:flex; align-items:center; gap:36px; flex-shrink:0; padding-inline:18px; }
 .ms-tape-group>span { display:block; white-space:nowrap; font-family:var(--brand-display); font-size:23px; font-weight:600; letter-spacing:-.015em; line-height:1; color:inherit; }

@@ -21,8 +21,8 @@
   }));
   const rail=$('.ms-project-rail'),prev=$('[data-project-prev]'),next=$('[data-project-next]');
   const moveProjects=direction=>rail.scrollBy({left:direction*($('.ms-project-card',rail).getBoundingClientRect().width+24),behavior:reduced.matches?'auto':'smooth'});
-  prev.addEventListener('click',()=>moveProjects(-1));next.addEventListener('click',()=>moveProjects(1));
-  const railState=()=>{prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;};
+  prev&&prev.addEventListener('click',()=>moveProjects(-1));next&&next.addEventListener('click',()=>moveProjects(1));
+  const railState=()=>{if(prev)prev.disabled=rail.scrollLeft<4;if(next)next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;};
   rail.addEventListener('scroll',railState,{passive:true});window.addEventListener('resize',railState);railState();
   const dialog=$('.ms-search-dialog'),search=$('#portfolio-search'),results=$('.ms-search-results');
   const index=[{label:'Download resume',href:$('a[download]').getAttribute('href'),download:true}];
@@ -70,17 +70,17 @@
     catch{status.textContent='Email: muhammadshahabpmp@gmail.com';}
   });
   const motion=$('[data-motion-region]'),motionButton=$('[data-motion-toggle]');
-  motionButton.addEventListener('click',()=>{
+  if(motionButton)motionButton.addEventListener('click',()=>{
     const paused=motion.classList.toggle('is-paused');motionButton.setAttribute('aria-pressed',String(paused));motionButton.querySelector('[data-motion-label]').textContent=paused?'Resume motion':'Pause motion';
   });
   if('IntersectionObserver'in window){
-    new IntersectionObserver(entries=>entries.forEach(entry=>motion.classList.toggle('is-playing',entry.isIntersecting&&!reduced.matches))).observe(motion);
-    const navLinks=$$('.ms-desktop-nav>a');
+    if(motion)new IntersectionObserver(entries=>entries.forEach(entry=>motion.classList.toggle('is-playing',entry.isIntersecting&&!reduced.matches))).observe(motion);
+    const navLinks=[];
     new IntersectionObserver(entries=>{
       entries.forEach(entry=>{if(!entry.isIntersecting)return;navLinks.forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});
     },{rootMargin:'-15% 0px -65% 0px'}).observe($('#experiences'));
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}),{rootMargin:'-15% 0px -65% 0px'});
     $$('#recent-work,#beyond-work,#blog').forEach(section=>observer.observe(section));
   }
-  reduced.addEventListener('change',()=>{if(reduced.matches)motion.classList.remove('is-playing');});
+  reduced.addEventListener('change',()=>{if(motion&&reduced.matches)motion.classList.remove('is-playing');});
 })();

@@ -125,7 +125,7 @@
   rail.addEventListener('toggle',event=>{if(event.target.matches('details')&&event.target.open){const card=event.target.closest('[data-project-real]');if(card)card.scrollIntoView({block:'nearest',inline:'center',behavior:reduced.matches?'auto':'smooth'});}},true);
 
   $$('[data-project-prev],[data-project-next]').forEach(b=>b.addEventListener('click',()=>projectManualUntil=performance.now()+6000));
-  pauseProjects.addEventListener('click',()=>{projectPaused=!projectPaused;if(!projectPaused){projectManualUntil=0;projectPosition=rail.scrollLeft;}pauseProjects.setAttribute('aria-pressed',String(projectPaused));pauseProjects.textContent=projectPaused?'Resume projects':'Pause projects';});
+  pauseProjects&&pauseProjects.addEventListener('click',()=>{projectPaused=!projectPaused;if(!projectPaused){projectManualUntil=0;projectPosition=rail.scrollLeft;}pauseProjects.setAttribute('aria-pressed',String(projectPaused));pauseProjects.textContent=projectPaused?'Resume projects':'Pause projects';});
   if('IntersectionObserver'in window){
     new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;if(heroVisible)queueEyes();}).observe(hero);
     new IntersectionObserver(entries=>{projectVisible=entries[0].isIntersecting;startProjects();}).observe(rail);
@@ -134,6 +134,7 @@
   const surprise=$('.ms-name-surprise');let stickerLayer,lastDrop=-Infinity;
   const stickerIcons=['ai','antigravity','chatgpt','clickup','cloude','consultancy-icon','content-icon','creative-and-brand-icon','doc','figma','github','google-meet','grammarly','mail','notion','pinterest','ps','slack','vscode'];
   const dropIcons=()=>{
+    return; /* falling-icons easter egg removed: its unrelated brand icons are no longer shipped */
     if(reduced.matches||performance.now()-lastDrop<1000)return;
     lastDrop=performance.now();if(stickerLayer)stickerLayer.remove();
     stickerLayer=document.createElement('div');stickerLayer.className='ms-sticker-layer';stickerLayer.setAttribute('aria-hidden','true');
