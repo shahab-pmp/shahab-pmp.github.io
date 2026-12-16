@@ -15,10 +15,13 @@
     if(event.key!=='Escape') return;
     [menu,resources].forEach(d => { if(d.open){d.open=false;$('summary',d).focus();} });
   });
+  // Company buttons: click one to show only that company; click it again (or nothing selected) to show every card.
+  const showExperience=category=>{
+    $$('[data-experience-filter]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.experienceFilter===category)));
+    $$('[data-experience]').forEach(card => card.hidden=!!category&&!card.dataset.experience.split(' ').includes(category));
+  };
   $$('[data-experience-filter]').forEach(button => button.addEventListener('click', () => {
-    const category=button.dataset.experienceFilter;
-    $$('[data-experience-filter]').forEach(b => b.setAttribute('aria-pressed',String(b===button)));
-    $$('[data-experience]').forEach(card => card.hidden=category!=='all'&&!card.dataset.experience.split(' ').includes(category));
+    showExperience(button.getAttribute('aria-pressed')==='true'?'':button.dataset.experienceFilter);
   }));
   const rail=$('.ms-project-rail'),prev=$('[data-project-prev]'),next=$('[data-project-next]');
   const moveProjects=direction=>rail.scrollBy({left:direction*($('.ms-project-card',rail).getBoundingClientRect().width+24),behavior:reduced.matches?'auto':'smooth'});
@@ -46,7 +49,7 @@
         if(item.href.startsWith('#')){
           const target=document.getElementById(item.href.slice(1));
           const company=target.closest('[data-experience]');
-          if(company&&company.hidden)$('[data-experience-filter="all"]').click();
+          if(company&&company.hidden)showExperience('');
           if(company&&company.classList.contains('is-flipped'))company.dispatchEvent(new CustomEvent('show-responsibilities'));
           const details=target.closest('details');if(details)details.open=true;
           target.tabIndex=-1;
