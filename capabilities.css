@@ -744,3 +744,8 @@ html:root body .ms-experience-card .ms-more::before,html:root body .ms-experienc
 html:root body .ms-experience-card .ms-more:not([open]):hover { background:#272D3F; }
 html:root body .ms-experience-card .ms-more summary,html:root body .ms-experience-card .ms-more[open] summary,html:root body .ms-experience-card .ms-more summary:hover { background:transparent; border-radius:18px; }
 html:root body .ms-experience-card .ms-more>ul,html:root body .ms-experience-card .ms-more[open]>ul { margin:0 18px; padding:16px 0 18px; border-top:1px solid #ffffff14; }
+
+/* Opening one dropdown grows only that card: neighbours keep their own height instead of stretching to match */
+html:root body .ms-project-rail { align-items:flex-start; }
+html:root body .ms-project-card>p { min-height:calc(2 * 1.55em); }
+html:root body .ms-experience-grid { align-items:start; }
