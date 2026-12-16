@@ -1395,3 +1395,5 @@ html:root body .ms-section-title>h2::after,html:root body .ms-footer h2::after {
 html:root body .ms-learning li>svg { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important; background:linear-gradient(135deg,#00B5FF,#005EFF) !important; color:#FFFFFF !important; }
 /* experience filter: short company names on small phones */
 @media(max-width:520px) { html:root body .ms-filter-long { display:none; } }
+/* footer logo: keep it round, no square backing or outline */
+html:root body .ms-footer-name img { border-radius:50% !important; outline:0 !important; background:transparent !important; box-shadow:none !important; }
