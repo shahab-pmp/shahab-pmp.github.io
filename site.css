@@ -196,7 +196,6 @@ html,body { overflow-x:clip; background:var(--reference-white); color:var(--refe
 .ms-button:hover svg,.ms-footer-actions a:hover svg { animation:phoneRing .55s cubic-bezier(.36,.07,.19,.97) both; }
 .ms-role { --role-colour:var(--reference-purple); background:var(--role-colour); color:var(--reference-ink); transition:background-color .7s,transform .7s; }
 .ms-role[data-role="1"] { --role-colour:var(--reference-peach); }
-.ms-role[data-role="2"] { --role-colour:var(--reference-blue); }
 .ms-role.is-selected { background:var(--role-colour); }
 .ms-role:hover { transform:scale(1.05); }
 .ms-role:active { transform:scale(.95); }
@@ -473,7 +472,6 @@ html,body { color:var(--reference-text); }
 .ms-role { color:var(--reference-ink); }
 .ms-role[data-role="0"] { --role-colour:#E8EBFA; }
 .ms-role[data-role="1"] { --role-colour:#E4F8F9; }
-.ms-role[data-role="2"] { --role-colour:#E8EBFA; }
 .ms-role.is-selected { box-shadow:inset 0 0 0 1px #BCD3EA; }
 .ms-tool-cluster-0 p,.ms-tool-cluster-2 p { background:#E4F8F9; color:#225D62; }
 .ms-tool-cluster-1 p,.ms-tool-cluster-3 p { background:#E8EBFA; color:#255D45; }
@@ -549,7 +547,7 @@ background:var(--surface-dark); color:var(--on-surface); border:1px solid var(--
 }
 .ms-resume:hover,.ms-mobile-menu>summary:hover{ background:#1F2535; color:var(--navigator-mint); }
 .ms-role { --role-colour:var(--surface-dark); }
-.ms-role[data-role="0"],.ms-role[data-role="1"],.ms-role[data-role="2"] { --role-colour:var(--surface-dark); }
+.ms-role[data-role="0"],.ms-role[data-role="1"] { --role-colour:var(--surface-dark); }
 .ms-role.is-selected { background:var(--surface-dark); color:var(--navigator-mint); box-shadow:inset 0 0 0 1px #2F364A; }
 .ms-filters button[aria-pressed="true"] { background:var(--navigator-mint); color:var(--surface-dark); border-color:var(--navigator-mint); }
 .ms-search-dialog input { background:var(--surface-dark); border-color:#2F364A; color:var(--on-surface); caret-color:var(--navigator-mint); }
@@ -1410,3 +1408,9 @@ html:root[data-theme] body:not(#_) .ms-cert-card { background:#151A26 !important
 html:root[data-theme] body:not(#_) .ms-cert-card::before,html:root[data-theme] body:not(#_) .ms-cert-card::after { content:none !important; }
 html:root[data-theme] body:not(#_) .ms-cert-view { border:0 !important; outline:0; box-shadow:none !important; background:#232A3D !important; color:#FFFFFF !important; }
 html:root[data-theme] body:not(#_) .ms-cert-view:is(:hover,:focus-visible) { background:#2C3449 !important; }
+/* solid filled icons in the header, menus and hero roles (style B, chosen 2026-12-17) */
+html:root body svg.ms-solid-icon { stroke:none !important; fill:currentColor; }
+html:root body .ms-desktop-nav .ms-nav-icon,html:root body .ms-mobile-menu .ms-nav-icon { width:18px; height:18px; opacity:1; }
+html:root body :is(.ms-resources a,.ms-mobile-menu nav a,.ms-mobile-search) { display:flex; align-items:center; gap:11px; }
+html:root body :is(.ms-search-button,.ms-resume,.ms-mobile-menu>summary) svg.ms-solid-icon { width:20px; height:20px; }
+html:root body .ms-roles svg.ms-solid-icon { width:20px !important; height:20px !important; }

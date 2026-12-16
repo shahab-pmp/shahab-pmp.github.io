@@ -101,18 +101,16 @@
     setTimeout(()=>loader.classList.add('is-zoom'),2000);
     setTimeout(()=>{loader.remove();document.documentElement.classList.remove('ms-intro-running');},2900);
   }
-  const sequence=[1,0,2],copy=[
+  const sequence=[0,1],copy=[
     'PMP and CSM certified. 5+ years in software delivery.',
-    'Scrum and SAFe facilitation across up to five teams.',
-    'Scope, budgets, risks, and client sign-offs kept in view.'
+    'Scrum and SAFe facilitation across up to five teams.'
   ];
-  let position=1,heroVisible=true,roleHover=false,roleFocus=false,roleInterval,lastSwipe=0;
+  let position=0,heroVisible=true,roleHover=false,roleFocus=false,roleInterval,lastSwipe=0;
   roles.forEach(b=>{const inner=document.createElement('span');inner.className='ms-role-inner';while(b.firstChild)inner.append(b.firstChild);b.append(inner);});
   const selectRole=(next,direction='next',focus=false)=>{
     position=(next+sequence.length)%sequence.length;const active=sequence[position];
-    const order=[sequence[(position+2)%3],active,sequence[(position+1)%3]];
     roleBox.classList.toggle('is-previous',direction==='previous');
-    order.forEach(id=>roleBox.append(roles.find(b=>Number(b.dataset.role)===id)));
+    sequence.forEach(id=>roleBox.append(roles.find(b=>Number(b.dataset.role)===id)));
     roles.forEach(b=>{const yes=Number(b.dataset.role)===active;b.classList.toggle('is-selected',yes);b.setAttribute('aria-pressed',String(yes));b.tabIndex=yes?0:-1;
       const inner=$('.ms-role-inner',b);inner.style.animation='none';void inner.offsetWidth;inner.style.animation='';
     });
@@ -130,7 +128,7 @@
   let swipeStart;
   roleBox.addEventListener('pointerdown',e=>swipeStart={x:e.clientX,y:e.clientY});
   window.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){lastSwipe=performance.now();cycle(dx<0?1:-1);}});
-  selectRole(1);
+  selectRole(0);
   roleInterval=setInterval(()=>{if(heroVisible&&!document.hidden&&!reduced.matches&&!roleHover&&!roleFocus)cycle();},4000);
   const heroAction=$('.ms-hero .ms-button');
   const actionText=[...heroAction.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
