@@ -84,3 +84,15 @@
   }
   reduced.addEventListener('change',()=>{if(motion&&reduced.matches)motion.classList.remove('is-playing');});
 })();
+
+/* Experience flip side: each project name scrolls to its card in Recent Projects and highlights it briefly. */
+document.addEventListener('click',event=>{
+  const link=event.target.closest('.ms-company-projects a[href^="#"]');if(!link)return;
+  const card=document.getElementById(link.hash.slice(1));if(!card)return;
+  event.preventDefault();
+  const smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  history.pushState(null,'',link.hash);
+  card.scrollIntoView({behavior:smooth?'smooth':'auto',block:'center',inline:'center'});
+  document.querySelectorAll('.ms-project-card.is-target').forEach(c=>c.classList.remove('is-target'));
+  card.classList.add('is-target');setTimeout(()=>card.classList.remove('is-target'),2600);
+});
