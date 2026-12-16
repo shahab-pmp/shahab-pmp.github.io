@@ -1433,3 +1433,7 @@ html:root body #top .ms-role-label small { display:flex; align-items:center; gap
 html:root body #top .ms-role-label small svg { width:13px; height:13px; }
 /* hero without the badge strip and role line: content sits higher, facts close under the buttons */
 html:root body #top .ms-hero-meta { margin-top:22px; }
+/* hero fills the first screen on desktop (no empty band before Career Experience); content centred with a little more air */
+@media(min-width:768px) { html:root body #top.ms-hero { min-height:min(100svh,860px); align-content:center; align-items:center; padding-bottom:72px; } html:root body #top .ms-intro-summary { margin-bottom:34px; } html:root body #top .ms-hero-meta { margin-top:30px; } }
+html:root body #top .ms-hero-description { margin:18px 0 0; min-height:0; }
+@media(min-width:768px) { html:root body #top .ms-hero-meta { margin-top:22px; } }
