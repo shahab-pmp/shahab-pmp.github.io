@@ -762,3 +762,7 @@ html:root body .ms-company-projects li>a:hover svg { transform:translateX(4px); 
 html:root body .ms-project-card { scroll-margin-top:110px; }
 html:root body .ms-project-card:target { box-shadow:0 0 0 2px var(--btn-from),0 12px 30px #00000066; }
 html:root body .ms-project-card.is-target { box-shadow:0 0 0 2px var(--btn-from),0 12px 30px #00000066; transition:box-shadow .3s; }
+
+/* Experience: one card per row, newest first (Malaga, iFast, Corvit) */
+html:root body .ms-experience-grid { grid-template-columns:minmax(0,1fr); }
+html:root body .ms-experience-grid>.ms-experience-card,html:root body .ms-experience-card:last-child:nth-child(odd) { grid-column:auto; max-width:none; width:100%; justify-self:stretch; }
