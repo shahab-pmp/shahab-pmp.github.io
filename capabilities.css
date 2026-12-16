@@ -722,3 +722,6 @@ html:root body .ms-skip-link { border-radius:999px; }
  html:root[data-theme] body .ms-record-side:hover .ms-record-document,html:root[data-theme] body .ms-record-side:focus-within .ms-record-document { opacity:1; transform:translateY(0); pointer-events:auto; }
  html:root[data-theme] body .ms-record-side:hover .ms-record-document:hover { transform:scale(1.05); }
 }
+
+/* Project previews: no light backing or border, so no light fringe shows at the rounded edges */
+html:root body .ms-project-visual img { background:transparent; border:0; box-shadow:none; }
