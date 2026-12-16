@@ -20,7 +20,7 @@ html,body { color:var(--reference-text); }
 .ms-button:hover,[data-palette-primary]:hover,.ms-footer [data-palette-primary]:hover { background:#0098e0 !important; color:var(--reference-ink) !important; border-color:#0098e0 !important; }
 .ms-button:focus-visible,[data-palette-primary]:focus-visible { outline-color:var(--focus-ring); }
 .ms-filters button[aria-pressed="true"] { background:var(--reference-ink); color:var(--navigator-mint); }
-.ms-tag { background:#DDF1FF; color:#176141; }
+
 .ms-resume,.ms-mobile-menu>summary { background:var(--reference-panel); }
 .ms-role { color:var(--reference-ink); }
 .ms-role[data-role="0"] { --role-colour:#E1F5FF; }
@@ -31,20 +31,15 @@ html,body { color:var(--reference-text); }
 .ms-tool-cluster-1 p,.ms-tool-cluster-3 p { background:#E1F5FF; color:#255D45; }
 .ms-tool-cluster .ms-tool-icon { background:#E7F8FA; border-color:#DDEEEF; }
 .ms-tool-badge { border-color:var(--reference-rule); }
-.ms-credential-badge-pmp { background:#E1F5FF; color:#176141; }
-.ms-credential-badge-csm { background:#E4F8F9; color:#225D62; }
-.ms-credential-preview { background:var(--reference-panel); border-color:var(--reference-rule); }
-.ms-credential-preview-action { background:var(--reference-ink); color:var(--navigator-mint); }
+
 .ms-foundation-mark { background:var(--reference-ink); }
 .ms-foundation-mark>span { color:var(--navigator-mint); }
 .ms-foundation-mark svg { background:var(--reference-green); border-color:var(--reference-white); }
-.ms-service-icon { background:var(--reference-green); color:var(--action-ink); }
-.ms-service-card:nth-child(2) .ms-service-icon { background:var(--reference-blue); color:#225D62; }
-.ms-service-card:nth-child(3) .ms-service-icon { background:var(--reference-green); color:var(--action-ink); }
-.ms-icon-button:hover,.ms-flip-button:hover { background:var(--reference-ink); color:var(--navigator-mint); }
+
+.ms-icon-button:hover{ background:var(--reference-ink); color:var(--navigator-mint); }
 .ms-project-visual img { background:#EDF4F0; border-color:var(--reference-rule); }
-.ms-credential:hover,.ms-credential:focus-within,.ms-service-card:hover,.ms-service-card:focus-within,.ms-project-card:focus-within { border-color:#B7CFE6; }
-.ms-profile-facts span { background:var(--reference-panel); color:var(--action-ink); }
+.ms-credential:hover,.ms-credential:focus-within,.ms-project-card:focus-within{ border-color:#B7CFE6; }
+
 .ms-footer-panel { background:var(--reference-ink); }
 .ms-footer-content>p,.ms-footer-meta { color:#A9ABAF; }
 .ms-copy-button { color:var(--reference-white); border-color:#4A6384; }
@@ -65,10 +60,7 @@ html,body { color:var(--reference-text); }
 @media(max-width:359px) { .ms-header .ms-navigator { width:30px; height:30px; } .ms-brand { gap:6px; font-size:15px; } .ms-footer-name { font-size:23px; } }
 @media(prefers-reduced-motion:reduce) { .ms-navigator-needle { transform:none; transition:none; } }
 
-
-
 /* Center the owner name and copyright; email joins the contact links above. */
 .ms-footer-meta { display:block; margin-inline:0; padding-top:16px; text-align:center; }
 .ms-footer-meta p { margin:0; }
-.ms-social-links .ms-email-link { width:44px; height:44px; min-height:44px; padding:0; border-radius:50%; flex-shrink:0; }
-.ms-email-link svg { width:18px; height:18px; }
+

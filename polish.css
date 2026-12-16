@@ -17,17 +17,13 @@ input,textarea { caret-color:var(--action-ink); }
 .ms-icon-button:disabled { opacity:.38; cursor:default; }
 [data-project-prev] svg { transform:rotate(225deg); }
 [data-project-next] svg { transform:rotate(45deg); }
-.ms-project-pause,.ms-motion-toggle { min-height:44px; padding:8px 14px; color:var(--action-ink); background:var(--reference-white); border:1px solid var(--reference-rule); border-radius:999px; text-decoration:none; font-size:12px; }
-.ms-project-pause:hover,.ms-motion-toggle:hover { background:var(--action-wash); }
+
 .ms-project-rail { padding-bottom:16px; }
 .ms-project-card { border:1px solid transparent; transition:border-color .2s,box-shadow .2s; }
 .ms-project-card:focus-within { border-color:#B9CCD5; }
-.ms-more summary { min-height:48px; }
-.ms-credential-link,.ms-project-link { min-height:44px; color:var(--action-ink); }
-.ms-service-card { border:1px solid transparent; transition:border-color .25s; }
-.ms-service-card:hover,.ms-service-card:focus-within { border-color:#D5DEE2; }
-.ms-service-card h3 { min-height:2.4em; display:flex; align-items:center; justify-content:center; text-wrap:balance; }
-.ms-service-bottom { color:var(--action-ink); }
+
+.ms-project-link{ min-height:44px; color:var(--action-ink); }
+
 .ms-foundation-mark { box-shadow:0 10px 24px #0D0F1718; }
 .ms-foundation:hover .ms-foundation-mark { box-shadow:0 14px 28px #0D0F1720; }
 .ms-learning li { gap:0; }
@@ -45,12 +41,12 @@ input,textarea { caret-color:var(--action-ink); }
 @media(max-width:767px) {
  main>section:not(.ms-hero) { padding-block:64px; scroll-margin-top:68px; }
  .ms-hero { min-height:min(780px,100svh); }
- .ms-service-card h3 { min-height:0; }
+ 
  .ms-footer-meta>a { overflow-wrap:anywhere; }
- .ms-rail-controls { gap:8px; }
- .ms-project-pause { font-size:11px; padding-inline:12px; }
+ 
+ 
  .ms-social-links { gap:8px; }
  .ms-social-links a { padding:9px 12px; font-size:12px; }
 }
-@media(prefers-reduced-motion:reduce) { .ms-project-card,.ms-service-card,.ms-social-links a { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .ms-project-card,.ms-social-links a{ transition:none; } }
 

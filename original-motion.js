@@ -88,18 +88,6 @@
     if(idle>=8000){eyes.classList.add('is-sleeping');target.forEach(p=>{p.x=0;p.y=28;});queueEyes();}
     else if(idle>=3000){const positions=[[-22,-6],[22,-6],[0,-24],[-14,-16],[14,-16],[0,0]],point=positions[Math.floor(Math.random()*positions.length)];target.forEach(p=>{p.x=point[0];p.y=point[1];});queueEyes();}
   },1000);
-  // Experience cards flip only when their View projects / Back to responsibilities button is clicked.
-  $$('[data-experience]').forEach((card,index)=>{
-    const front=$('[data-company-front]',card),back=$('[data-company-back]',card);let hoverTimeout;if(!back)return;
-    front.hidden=false;back.hidden=false;back.id='company-projects-'+index;
-    const flip=(state,focus=false)=>{
-      card.classList.toggle('is-flipped',state);front.inert=state;back.inert=!state;front.setAttribute('aria-hidden',String(state));back.setAttribute('aria-hidden',String(!state));
-      $$('[data-flip-company]',card).forEach(b=>{b.setAttribute('aria-controls',back.id);b.setAttribute('aria-expanded',String(state));});
-      if(focus)$('[data-flip-company]',state?back:front).focus({preventScroll:true});
-    };
-    $$('[data-flip-company]',card).forEach(b=>b.addEventListener('click',()=>flip(!card.classList.contains('is-flipped'),true)));
-    card.addEventListener('show-responsibilities',()=>flip(false));flip(false);
-  });
   // Seamless original project motion reuses the real cards, so every visible contribution control remains usable.
   const rail=$('.ms-project-rail'),realCards=$$('[data-project-real]',rail),pauseProjects=$('[data-project-pause]');
   let projectVisible=false,projectHover=false,projectPaused=false,projectFrame=0,projectLast=0,projectManualUntil=0,projectPosition=rail.scrollLeft;
