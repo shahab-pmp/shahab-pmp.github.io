@@ -1370,11 +1370,10 @@ html:root { --cc-big:24px; --cc-mid:14px; --cc-btn:10px; --cc-chip:8px; --cc-acc
 @media(max-width:767px) { html:root { --cc-big:18px; --cc-mid:12px; } }
 /* no rounding anywhere, except the navigator brand mark */
 html:root body *:not(.ms-navigator):not(.ms-navigator *),html:root body *::before,html:root body *::after { border-radius:0 !important; }
-/* big tiles: two cut corners and a thin blue line across the top */
-html:root body .ms-experience-card,html:root body .ms-project-card,html:root body .ms-cert-card,html:root body .ms-process-card,html:root body .ms-info-card,html:root body .ms-language-card,html:root body .ms-foundation,html:root body .ms-footer-panel,html:root body .ms-search-dialog,html:root body .ms-tool-cluster { clip-path:polygon(0 0,calc(100% - var(--cc-big)) 0,100% var(--cc-big),100% 100%,var(--cc-big) 100%,0 calc(100% - var(--cc-big))) !important; border:0 !important; box-shadow:inset 0 3px 0 var(--cc-accent) !important; }
+/* big tiles: two cut corners, no border or accent line */
+html:root body .ms-experience-card,html:root body .ms-project-card,html:root body .ms-cert-card,html:root body .ms-process-card,html:root body .ms-info-card,html:root body .ms-language-card,html:root body .ms-foundation,html:root body .ms-footer-panel,html:root body .ms-search-dialog,html:root body .ms-tool-cluster { clip-path:polygon(0 0,calc(100% - var(--cc-big)) 0,100% var(--cc-big),100% 100%,var(--cc-big) 100%,0 calc(100% - var(--cc-big))) !important; border:0 !important; box-shadow:none !important; }
 html:root body .ms-card-face { box-shadow:none !important; border:0 !important; }
-html:root body .ms-process-frame { top:3px !important; }
-html:root body #capabilities .ms-skill { clip-path:polygon(0 0,calc(100% - var(--cc-mid)) 0,100% var(--cc-mid),100% 100%,var(--cc-mid) 100%,0 calc(100% - var(--cc-mid))) !important; border:0 !important; box-shadow:inset 3px 0 0 var(--cc-accent) !important; }
+html:root body #capabilities .ms-skill { clip-path:polygon(0 0,calc(100% - var(--cc-mid)) 0,100% var(--cc-mid),100% 100%,var(--cc-mid) 100%,0 calc(100% - var(--cc-mid))) !important; border:0 !important; box-shadow:none !important; }
 /* pictures inside tiles */
 html:root body .ms-project-visual,html:root body .ms-project-card img { clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)) !important; }
 html:root body .ms-company-logo,html:root body .ms-foundation-mark { clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)) !important; }
@@ -1390,3 +1389,9 @@ html:root { --ms-toggle-icon:url("data:image/svg+xml,<svg xmlns=%22http://www.w3
 html:root body .ms-section-title>h2::before { content:"// "; color:#00B5FF; font-weight:400; letter-spacing:-.06em; margin-right:.12em; }
 /* keyboard focus stays visible inside the cut shapes */
 html:root body :is(.ms-gooey-action,.ms-desktop-nav a,.ms-skill summary,.ms-tool-badge):focus-visible { outline:2px solid #FFFFFF !important; outline-offset:-4px !important; }
+/* no underline bar under section headings */
+html:root body .ms-section-title>h2::after,html:root body .ms-footer h2::after { content:none !important; display:none !important; }
+/* "Always building" award icons: cut-corner blue squares like the other icons */
+html:root body .ms-learning li>svg { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important; background:linear-gradient(135deg,#00B5FF,#005EFF) !important; color:#FFFFFF !important; }
+/* experience filter: short company names on small phones */
+@media(max-width:520px) { html:root body .ms-filter-long { display:none; } }
