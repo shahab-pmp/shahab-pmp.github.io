@@ -1398,4 +1398,6 @@ html:root body .ms-learning li>svg { clip-path:polygon(0 0,calc(100% - 8px) 0,10
 /* navigator logo (cut-corner tile, blue band, ring round the needle): no backing disc, outline or shadow anywhere it appears */
 html:root body :is(.ms-navigator,.ms-loader-logo,.ms-footer-name img) { border-radius:0 !important; outline:0 !important; background:transparent !important; box-shadow:none !important; }
 /* Teams indigo: white text on every filled button (Teams style, better contrast than dark text) */
-html:root body :is(.ms-button,[data-palette-primary],.ms-footer [data-palette-primary]),html:root body :is(.ms-button,[data-palette-primary]):hover { color:#FFFFFF !important; }
+html:root[data-theme] body :is(.ms-button,[data-palette-primary],.ms-footer [data-palette-primary]),html:root[data-theme] body :is(.ms-button,[data-palette-primary]):hover { color:#FFFFFF !important; }
+/* every button: white text and icons on Teams indigo, in all states */
+html:root[data-theme] body .ms-gooey-action,html:root[data-theme] body .ms-gooey-action:is(:hover,:focus-visible,:active,[aria-pressed="true"]),html:root[data-theme] body .ms-gooey-action :is(span,svg,b,strong) { color:#FFFFFF !important; }
