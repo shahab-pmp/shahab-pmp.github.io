@@ -126,6 +126,24 @@
   window.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){lastSwipe=performance.now();cycle(dx<0?1:-1);}});
   selectRole(0);
   roleInterval=setInterval(()=>{if(heroVisible&&!document.hidden&&!reduced.matches&&!roleHover&&!roleFocus)cycle();},3000);
+  /* Hero "Daily in" row: every tool from the Tools section, four at a time, dropping in from the top every 3 seconds. Clean, tile-free logos for the hero. */
+  const toolRow=$('.ms-hero-tools-set');
+  if(toolRow){
+    const clean={'ClickUp':'assets/own/tool-icons/clean/clickup.svg','SuiteCRM':'assets/own/tool-icons/clean/suitecrm.svg','Vapi':'assets/own/tool-icons/clean/vapi.svg','Retell':'assets/own/tool-icons/clean/retell.svg'};
+    const light=new Set(['GitHub','Notion']);
+    const tools=$$('.ms-tool-badge').map(b=>{const name=b.textContent.trim();return {name,src:clean[name]||$('img',b).getAttribute('src')};});
+    const slots=$$('.ms-hero-tool',toolRow);let start=0;
+    const fill=(slot,tool)=>{const img=$('img',slot);img.src=tool.src;img.classList.toggle('is-light',light.has(tool.name));$('b',slot).textContent=tool.name;};
+    tools.forEach(t=>{const pre=new Image();pre.src=t.src;});
+    const show=animate=>{slots.forEach((slot,k)=>{const tool=tools[(start+k)%tools.length];
+      if(!animate){fill(slot,tool);return;}
+      setTimeout(()=>{slot.classList.remove('is-in');slot.classList.add('is-out');
+        setTimeout(()=>{fill(slot,tool);slot.classList.remove('is-out');void slot.offsetWidth;slot.classList.add('is-in');},300);
+      },k*90);
+    });};
+    show(false);
+    setInterval(()=>{if(heroVisible&&!document.hidden&&!reduced.matches){start=(start+slots.length)%tools.length;show(true);}},3000);
+  }
   const heroAction=$('.ms-hero .ms-button');
   const actionText=[...heroAction.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   [...heroAction.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove());
