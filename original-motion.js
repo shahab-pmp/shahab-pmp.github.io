@@ -88,7 +88,7 @@
     if(idle>=8000){eyes.classList.add('is-sleeping');target.forEach(p=>{p.x=0;p.y=28;});queueEyes();}
     else if(idle>=3000){const positions=[[-22,-6],[22,-6],[0,-24],[-14,-16],[14,-16],[0,0]],point=positions[Math.floor(Math.random()*positions.length)];target.forEach(p=>{p.x=point[0];p.y=point[1];});queueEyes();}
   },1000);
-  // Source card behavior: 1.2 second hover dwell, 700ms two-sided rotation, reset on leave.
+  // Experience cards flip only when their View projects / Back to responsibilities button is clicked.
   $$('[data-experience]').forEach((card,index)=>{
     const front=$('[data-company-front]',card),back=$('[data-company-back]',card);let hoverTimeout;
     front.hidden=false;back.hidden=false;back.id='company-projects-'+index;
@@ -98,9 +98,6 @@
       if(focus)$('[data-flip-company]',state?back:front).focus({preventScroll:true});
     };
     $$('[data-flip-company]',card).forEach(b=>b.addEventListener('click',()=>flip(!card.classList.contains('is-flipped'),true)));
-    card.addEventListener('mouseenter',()=>{clearTimeout(hoverTimeout);if(!reduced.matches)hoverTimeout=setTimeout(()=>{if(!$('details[open]',card)&&!card.contains(document.activeElement))flip(true);},1200);});
-    card.addEventListener('mouseleave',()=>{clearTimeout(hoverTimeout);if(!card.contains(document.activeElement))flip(false);});
-    card.addEventListener('click',e=>{if(e.target.closest('a,button,summary,details')||getSelection().toString())return;flip(!card.classList.contains('is-flipped'));});
     card.addEventListener('show-responsibilities',()=>flip(false));flip(false);
   });
   // Seamless original project motion reuses the real cards, so every visible contribution control remains usable.
