@@ -131,16 +131,24 @@
   if(toolRow){
     const clean={'ClickUp':'assets/own/tool-icons/clean/clickup.svg','SuiteCRM':'assets/own/tool-icons/clean/suitecrm.svg','Vapi':'assets/own/tool-icons/clean/vapi.svg','Retell':'assets/own/tool-icons/clean/retell.svg'};
     const light=new Set(['GitHub','Notion']);
+    // empty space built into some logo files (px each side at 20px), trimmed so every gap is exactly the same
+    const trim={'Jenkins':[3.9,3.9],'MS Office':[3.7,3.3],'Power BI':[2.5,2.5],'ClickUp':[2,2],'Azure DevOps':[1.1,1.1],'n8n':[.7,.7],'Retell':[.7,.7],'Notion':[0,.8],'HubSpot':[.4,.4]};
     const tools=$$('.ms-tool-badge').map(b=>{const name=b.textContent.trim();return {name,src:clean[name]||$('img',b).getAttribute('src')};});
     const slots=$$('.ms-hero-tool',toolRow);let start=0;
-    const fill=(slot,tool)=>{const img=$('img',slot);img.src=tool.src;img.classList.toggle('is-light',light.has(tool.name));$('b',slot).textContent=tool.name;};
+    const fill=(slot,tool)=>{const img=$('img',slot);img.src=tool.src;img.classList.toggle('is-light',light.has(tool.name));const t=trim[tool.name]||[0,0];img.style.margin=`0 ${-t[1]}px 0 ${-t[0]}px`;$('b',slot).textContent=tool.name;};
     tools.forEach(t=>{const pre=new Image();pre.src=t.src;});
-    const show=animate=>{slots.forEach((slot,k)=>{const tool=tools[(start+k)%tools.length];
-      if(!animate){fill(slot,tool);return;}
-      setTimeout(()=>{slot.classList.remove('is-in');slot.classList.add('is-out');
-        setTimeout(()=>{fill(slot,tool);slot.classList.remove('is-out');void slot.offsetWidth;slot.classList.add('is-in');},300);
-      },k*90);
-    });};
+    const label=$('.ms-hero-tools-label');
+    const show=animate=>{
+      const fillAll=()=>slots.forEach((slot,k)=>fill(slot,tools[(start+k)%tools.length]));
+      if(!animate){fillAll();return;}
+      slots.forEach(slot=>{slot.style.animationDelay='0ms';slot.classList.remove('is-in');slot.classList.add('is-out');});
+      setTimeout(()=>{
+        const before=label.getBoundingClientRect().left;fillAll();
+        const shift=before-label.getBoundingClientRect().left;
+        if(shift){label.style.transition='none';label.style.transform=`translateX(${shift}px)`;void label.offsetWidth;label.style.transition='transform .45s cubic-bezier(.22,1,.36,1)';label.style.transform='';}
+        slots.forEach((slot,k)=>{slot.classList.remove('is-out');slot.style.animationDelay=k*70+'ms';void slot.offsetWidth;slot.classList.add('is-in');});
+      },300);
+    };
     show(false);
     setInterval(()=>{if(heroVisible&&!document.hidden&&!reduced.matches){start=(start+slots.length)%tools.length;show(true);}},3000);
   }
