@@ -90,7 +90,7 @@
   },1000);
   // Experience cards flip only when their View projects / Back to responsibilities button is clicked.
   $$('[data-experience]').forEach((card,index)=>{
-    const front=$('[data-company-front]',card),back=$('[data-company-back]',card);let hoverTimeout;
+    const front=$('[data-company-front]',card),back=$('[data-company-back]',card);let hoverTimeout;if(!back)return;
     front.hidden=false;back.hidden=false;back.id='company-projects-'+index;
     const flip=(state,focus=false)=>{
       card.classList.toggle('is-flipped',state);front.inert=state;back.inert=!state;front.setAttribute('aria-hidden',String(state));back.setAttribute('aria-hidden',String(!state));
