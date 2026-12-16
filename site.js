@@ -86,7 +86,7 @@
   'use strict';
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const hero=$('.ms-hero'),roleBox=$('.ms-roles'),roles=$$('[data-role]'),description=$('[data-role-description]');
+  const hero=$('.ms-hero'),roleBox=$('.ms-roles'),roles=$$('[data-role]');
   document.documentElement.classList.add('motion-ready');
   if(!reduced.matches){
     /* Intro: the compass logo arrives in front, its needle swings and settles, then the screen zooms into it and the site opens. */
@@ -101,10 +101,7 @@
     setTimeout(()=>loader.classList.add('is-zoom'),2000);
     setTimeout(()=>{loader.remove();document.documentElement.classList.remove('ms-intro-running');},2900);
   }
-  const sequence=[0,1],copy=[
-    'PMP and CSM certified. 5+ years in software delivery.',
-    'Scrum and SAFe facilitation across up to five teams.'
-  ];
+  const sequence=[0,1];
   let position=0,heroVisible=true,roleHover=false,roleFocus=false,roleInterval,lastSwipe=0;
   roles.forEach(b=>{const inner=document.createElement('span');inner.className='ms-role-inner';while(b.firstChild)inner.append(b.firstChild);b.append(inner);});
   const selectRole=(next,direction='next',focus=false)=>{
@@ -113,7 +110,6 @@
     roles.forEach(b=>{const yes=Number(b.dataset.role)===active;b.classList.toggle('is-selected',yes);b.setAttribute('aria-pressed',String(yes));b.tabIndex=yes?0:-1;
       const inner=$('.ms-role-inner',b);inner.style.animation='none';void inner.offsetWidth;inner.style.animation='';
     });
-    description.textContent=copy[active];description.classList.remove('is-changing');void description.offsetWidth;description.classList.add('is-changing');
     if(focus)roles.find(b=>Number(b.dataset.role)===active).focus({preventScroll:true});
   };
   const cycle=(direction=1,focus=false)=>selectRole(position+direction,direction<0?'previous':'next',focus);
@@ -122,7 +118,7 @@
     const next=sequence.indexOf(Number(b.dataset.role));if(next===position)cycle(1,true);else selectRole(next,next<position?'previous':'next',true);
   }));
   roleBox.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1,true);}});
-  [roleBox,description].forEach(el=>{el.addEventListener('mouseenter',()=>roleHover=true);el.addEventListener('mouseleave',()=>roleHover=false);});
+  roleBox.addEventListener('mouseenter',()=>roleHover=true);roleBox.addEventListener('mouseleave',()=>roleHover=false);
   roleBox.addEventListener('focusin',()=>roleFocus=true);roleBox.addEventListener('focusout',()=>setTimeout(()=>roleFocus=roleBox.contains(document.activeElement),0));
   let swipeStart;
   roleBox.addEventListener('pointerdown',e=>swipeStart={x:e.clientX,y:e.clientY});

@@ -1415,13 +1415,9 @@ html:root body :is(.ms-resources a,.ms-mobile-menu nav a,.ms-mobile-search) { di
 html:root body :is(.ms-search-button,.ms-resume,.ms-mobile-menu>summary) svg.ms-solid-icon { width:20px; height:20px; }
 html:root body .ms-roles svg.ms-solid-icon { width:20px !important; height:20px !important; }
 /* hero (idea 1 + badge strip from idea 6, chosen 2026-12-17): certified strip above the name, role switcher and meeting button on one row, role line below, meta with icons */
-html:root body #top .ms-cert-strip { display:inline-flex; align-items:center; gap:10px; margin:0 0 22px; padding:8px 18px 8px 10px; background:#161B26; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
-html:root body #top .ms-cert-strip img { width:40px; height:40px; object-fit:contain; }
-html:root body #top .ms-cert-strip span { margin-left:4px; font-size:15px; font-weight:700; color:#D3D5FA; }
 html:root body #top .ms-hero-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; }
 html:root body #top .ms-hero-actions .ms-roles { margin:0; }
 html:root body #top .ms-hero-actions .ms-button { margin:0; }
-html:root body #top .ms-hero-description { margin:18px 0 0; min-height:0; }
 html:root body #top .ms-hero-meta span { display:inline-flex; align-items:center; gap:7px; }
 html:root body #top .ms-hero-meta svg { width:15px; height:15px; color:#7F85F5; flex:none; }
 /* hero role button (idea B, 2026-12-17): one button like Book a Free Meeting, with the role's badge and a "certified" line; it flips between the two roles */
@@ -1435,3 +1431,5 @@ html:root body #top .ms-roles .ms-role-label { display:flex !important; flex-dir
 html:root body #top .ms-role-label b { font-size:16px; font-weight:700; }
 html:root body #top .ms-role-label small { display:flex; align-items:center; gap:5px; font-size:12.5px; font-weight:400; color:#E8EBFA; }
 html:root body #top .ms-role-label small svg { width:13px; height:13px; }
+/* hero without the badge strip and role line: content sits higher, facts close under the buttons */
+html:root body #top .ms-hero-meta { margin-top:22px; }
