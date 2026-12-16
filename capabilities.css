@@ -790,3 +790,14 @@ html:root body .ms-experience-grid>.ms-experience-card,html:root body .ms-experi
 /* Experience bullets: justified so each line runs the full width of the card */
 html:root body .ms-experience-card .ms-responsibilities { width:100%; }
 html:root body .ms-experience-card .ms-responsibilities li { text-align:justify; text-justify:inter-word; hyphens:manual; }
+
+/* Project cards: highlights shown directly (no dropdown), styled like the experience bullets; cards share one height and the View project button sits at the bottom */
+html:root body .ms-project-rail { align-items:stretch; }
+html:root body .ms-project-points { list-style:none; margin:18px 0 0; padding:18px 0 0; border-top:1px solid #ffffff14; display:grid; gap:12px; width:100%; }
+html:root body .ms-project-points li { position:relative; padding-left:20px; font-size:15px; line-height:1.6; color:#B9BDC7; text-align:justify; text-justify:inter-word; }
+html:root body .ms-project-points li::before { content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:50%; background:linear-gradient(45deg,var(--btn-from),var(--btn-to)); }
+html:root body .ms-project-card .ms-project-link { margin-top:auto; }
+html:root body .ms-project-card .ms-project-points { margin-bottom:22px; }
+html:root body .ms-project-card h3 { min-height:0; margin:10px 0 8px; }
+html:root body .ms-project-card .ms-project-points li+li { margin-top:0; }
+html:root body .ms-project-points li { hyphens:auto; -webkit-hyphens:auto; word-spacing:-.02em; }
