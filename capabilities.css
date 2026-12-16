@@ -657,7 +657,7 @@ html:root body .ms-cert-view { border:1px solid #2E3650; color:#D7D8DB; backgrou
 
 /* How I Work cards: a plain dark card (no outline, no edge shade) with the photo filling the whole card in one layer; the photo and its fade are clipped together so no light line shows on the curves; the icon and text sit on the photo. */
 html:root body .ms-process-card { border:0 !important; outline:0 !important; background:#161B26 !important; box-shadow:none !important; }
-html:root body .ms-process-frame { position:absolute; inset:0; border-radius:inherit; background:linear-gradient(to top,#0B0D14F2 0%,#0B0D14D9 28%,#0B0D1480 58%,#0B0D1400 100%),var(--scene) 50% 18%/cover no-repeat; filter:grayscale(1); }
+html:root body .ms-process-frame { position:absolute; inset:0; border-radius:inherit; background:linear-gradient(to top,#161B26 0%,#161B26F5 30%,#161B26A6 56%,#161B2600 82%),var(--scene) 50% 18%/cover no-repeat; }
 html:root body .ms-process-frame>.ms-process-portrait { opacity:0 !important; }
 html:root body .ms-process-frame>.ms-process-overlay { display:none !important; }
 
