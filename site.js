@@ -107,7 +107,8 @@
   const selectRole=(next,direction='next',focus=false)=>{
     position=(next+sequence.length)%sequence.length;const active=sequence[position];
     roleBox.classList.toggle('is-previous',direction==='previous');
-    roles.forEach(b=>{const yes=Number(b.dataset.role)===active;b.classList.toggle('is-selected',yes);b.setAttribute('aria-pressed',String(yes));b.tabIndex=yes?0:-1;
+    const leaving=roles.find(b=>b.classList.contains('is-selected')&&Number(b.dataset.role)!==active);
+    roles.forEach(b=>{const yes=Number(b.dataset.role)===active;b.classList.toggle('is-leaving',b===leaving);b.classList.toggle('is-selected',yes);b.setAttribute('aria-pressed',String(yes));b.tabIndex=yes?0:-1;
       const inner=$('.ms-role-inner',b);inner.style.animation='none';void inner.offsetWidth;inner.style.animation='';
     });
     if(focus)roles.find(b=>Number(b.dataset.role)===active).focus({preventScroll:true});
@@ -124,7 +125,7 @@
   roleBox.addEventListener('pointerdown',e=>swipeStart={x:e.clientX,y:e.clientY});
   window.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){lastSwipe=performance.now();cycle(dx<0?1:-1);}});
   selectRole(0);
-  roleInterval=setInterval(()=>{if(heroVisible&&!document.hidden&&!reduced.matches&&!roleHover&&!roleFocus)cycle();},2000);
+  roleInterval=setInterval(()=>{if(heroVisible&&!document.hidden&&!reduced.matches&&!roleHover&&!roleFocus)cycle();},3000);
   const heroAction=$('.ms-hero .ms-button');
   const actionText=[...heroAction.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   [...heroAction.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove());

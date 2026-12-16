@@ -1421,9 +1421,18 @@ html:root body #top .ms-hero-actions .ms-button { margin:0; }
 html:root body #top .ms-hero-meta span { display:inline-flex; align-items:center; gap:7px; }
 html:root body #top .ms-hero-meta svg { width:15px; height:15px; color:#7F85F5; flex:none; }
 /* hero role button (idea B, 2026-12-17): one button like Book a Free Meeting, with the role's badge and a "certified" line; it flips between the two roles */
-html:root[data-theme] body:not(#_) #top .ms-roles { background:transparent !important; padding:0 !important; gap:0 !important; clip-path:none !important; box-shadow:none !important; }
-html:root[data-theme] body:not(#_) #top .ms-roles .ms-role:not(.is-selected) { display:none !important; }
-html:root[data-theme] body:not(#_) #top .ms-roles .ms-role.is-selected { height:52px; min-width:0; padding:0 26px 0 28px !important; background:var(--navigator-mint) !important; color:#FFFFFF !important; }
+html:root { --hero-btn-w:264px; --hero-btn-h:56px; }
+html:root[data-theme] body:not(#_) #top .ms-roles { position:relative; display:block; width:var(--hero-btn-w); height:var(--hero-btn-h); padding:0 !important; gap:0 !important; background:var(--navigator-mint) !important; clip-path:polygon(0 0,calc(100% - var(--cc-btn)) 0,100% var(--cc-btn),100% 100%,var(--cc-btn) 100%,0 calc(100% - var(--cc-btn))) !important; box-shadow:none !important; overflow:hidden; flex:none; }
+html:root[data-theme] body:not(#_) #top .ms-roles .ms-role { position:absolute !important; inset:0; display:flex !important; justify-content:flex-start; width:100% !important; height:100% !important; min-width:0; padding:0 20px 0 28px !important; background:transparent !important; clip-path:none !important; color:#FFFFFF !important; transform:none !important; }
+html:root[data-theme] body:not(#_) #top .ms-roles .ms-role:not(.is-selected) { pointer-events:none; }
+html:root[data-theme] body:not(#_) #top .ms-roles .ms-role.is-selected .ms-role-inner { animation:ms-role-drop-in .7s cubic-bezier(.22,1,.36,1) both !important; }
+html:root[data-theme] body:not(#_) #top .ms-roles .ms-role.is-leaving:not(.is-selected) .ms-role-inner { animation:ms-role-drop-out .7s cubic-bezier(.22,1,.36,1) both !important; }
+html:root[data-theme] body:not(#_) #top .ms-roles .ms-role:not(.is-selected):not(.is-leaving) .ms-role-inner { animation:none !important; opacity:0; transform:translateY(110%); }
+@keyframes ms-role-drop-in { from { transform:translateY(-110%); opacity:0; } to { transform:none; opacity:1; } }
+@keyframes ms-role-drop-out { from { transform:none; opacity:1; } to { transform:translateY(110%); opacity:0; } }
+@media(prefers-reduced-motion:reduce) { html:root[data-theme] body:not(#_) #top .ms-roles .ms-role .ms-role-inner { animation:none !important; } html:root[data-theme] body:not(#_) #top .ms-roles .ms-role:not(.is-selected) .ms-role-inner { opacity:0; } }
+/* Book a Free Meeting: same size as the role button */
+html:root[data-theme] body:not(#_) #top .ms-hero-actions .ms-button { width:var(--hero-btn-w); height:var(--hero-btn-h); min-height:0; justify-content:flex-start; padding:0 20px 0 28px; flex:none; }
 html:root body #top .ms-role-inner { gap:10px; }
 html:root body #top .ms-role-badge { display:grid; place-items:center; width:44px; height:44px; margin:-10px 6px -10px -17px; background:#FFFFFF; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); flex:none; }
 html:root body #top .ms-role-badge img { width:36px; height:36px; object-fit:contain; }
