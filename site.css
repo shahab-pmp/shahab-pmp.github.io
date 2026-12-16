@@ -1393,8 +1393,6 @@ html:root body :is(.ms-gooey-action,.ms-desktop-nav a,.ms-skill summary,.ms-tool
 html:root body .ms-section-title>h2::after,html:root body .ms-footer h2::after { content:none !important; display:none !important; }
 /* "Always building" award icons: cut-corner blue squares like the other icons */
 html:root body .ms-learning li>svg { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important; background:linear-gradient(135deg,#7F85F5,#5B5FC7) !important; color:#FFFFFF !important; }
-/* experience filter: short company names on small phones */
-@media(max-width:520px) { html:root body .ms-filter-long { display:none; } }
 /* navigator logo (cut-corner tile, blue band, ring round the needle): no backing disc, outline or shadow anywhere it appears */
 html:root body :is(.ms-navigator,.ms-loader-logo,.ms-footer-name img) { border-radius:0 !important; outline:0 !important; background:transparent !important; box-shadow:none !important; }
 /* Teams indigo: white text on every filled button (Teams style, better contrast than dark text) */
