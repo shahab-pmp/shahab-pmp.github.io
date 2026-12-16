@@ -725,3 +725,22 @@ html:root body .ms-skip-link { border-radius:999px; }
 
 /* Project previews: no light backing or border, so no light fringe shows at the rounded edges */
 html:root body .ms-project-visual img { background:transparent; border:0; box-shadow:none; }
+
+/* Project cards: "View project" is a compact pill under the highlights row, not a full-width bar */
+html:root body .ms-project-card .ms-project-link { display:inline-flex; align-self:flex-start; width:auto; max-width:max-content; margin:16px 0 0; padding:0 20px 0 22px; min-height:44px; gap:10px; border-radius:999px; font-size:15px; font-weight:600; box-sizing:border-box; }
+html:root body .ms-project-card .ms-project-link svg { width:18px; height:18px; stroke-width:2.2; }
+
+/* Project highlights: when opened, the bar and its bullets become one rounded panel */
+html:root body .ms-project-card .ms-more { background:#1F2535; border-radius:18px; overflow:hidden; transition:background-color .25s; }
+html:root body .ms-project-card .ms-more:not([open]):hover { background:#272D3F; }
+html:root body .ms-project-card .ms-more summary,html:root body .ms-project-card .ms-more[open] summary,html:root body .ms-project-card .ms-more summary:hover { background:transparent; border-radius:18px; }
+html:root body .ms-project-card .ms-more ul { margin:0 18px; padding:16px 0 18px; border-top:1px solid #ffffff14; gap:12px; }
+html:root body .ms-project-card .ms-more li { padding-left:20px; font-size:15px; line-height:1.6; color:#B9BDC7; }
+html:root body .ms-project-card .ms-more li::before { left:0; top:.6em; width:7px; height:7px; }
+
+/* Experience cards: the same one-panel dropdown as the project cards */
+html:root body .ms-experience-card .ms-more,html:root body .ms-experience-card .ms-more.ms-gooey-action { background:#1F2535; border-radius:18px; overflow:hidden; margin-inline:0; padding-inline:0; width:100%; transform:none; box-shadow:none; transition:background-color .25s; }
+html:root body .ms-experience-card .ms-more::before,html:root body .ms-experience-card .ms-more::after { display:none !important; }
+html:root body .ms-experience-card .ms-more:not([open]):hover { background:#272D3F; }
+html:root body .ms-experience-card .ms-more summary,html:root body .ms-experience-card .ms-more[open] summary,html:root body .ms-experience-card .ms-more summary:hover { background:transparent; border-radius:18px; }
+html:root body .ms-experience-card .ms-more>ul,html:root body .ms-experience-card .ms-more[open]>ul { margin:0 18px; padding:16px 0 18px; border-top:1px solid #ffffff14; }
