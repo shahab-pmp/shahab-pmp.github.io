@@ -129,7 +129,7 @@
   /* Hero "Daily in" row: every tool from the Tools section, four at a time, dropping in from the top every 3 seconds. Clean, tile-free logos for the hero. */
   const toolRow=$('.ms-hero-tools-set');
   if(toolRow){
-    const clean={'ClickUp':'assets/own/tool-icons/clean/clickup.svg','SuiteCRM':'assets/own/tool-icons/clean/suitecrm.svg','Vapi':'assets/own/tool-icons/clean/vapi.svg','Retell':'assets/own/tool-icons/clean/retell.svg'};
+    const clean={'Retell':'assets/own/tool-icons/clean/retell.svg'}; // white dots on the dark hero (the Tools section uses the navy version on its pale tiles)
     const light=new Set(['GitHub','Notion']);
     // empty space built into some logo files (px each side at 20px), trimmed so every gap is exactly the same
     const trim={'Jenkins':[3.9,3.9],'MS Office':[3.7,3.3],'Power BI':[2.5,2.5],'ClickUp':[2,2],'Azure DevOps':[1.1,1.1],'n8n':[.7,.7],'Retell':[.7,.7],'Notion':[0,.8],'HubSpot':[.4,.4]};
