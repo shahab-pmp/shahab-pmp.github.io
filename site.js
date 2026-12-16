@@ -107,10 +107,14 @@
   ];
   let position=0,heroVisible=true,roleHover=false,roleFocus=false,roleInterval,lastSwipe=0;
   roles.forEach(b=>{const inner=document.createElement('span');inner.className='ms-role-inner';while(b.firstChild)inner.append(b.firstChild);b.append(inner);});
+  // Two roles: the other role also shows on the left as a copy, so the selected role always has an icon on both sides.
+  const ghost=document.createElement('button');ghost.type='button';ghost.className='ms-role ms-gooey-action ms-role-ghost';ghost.tabIndex=-1;ghost.setAttribute('aria-hidden','true');
   const selectRole=(next,direction='next',focus=false)=>{
     position=(next+sequence.length)%sequence.length;const active=sequence[position];
     roleBox.classList.toggle('is-previous',direction==='previous');
-    sequence.forEach(id=>roleBox.append(roles.find(b=>Number(b.dataset.role)===id)));
+    const other=roles.find(b=>Number(b.dataset.role)!==active);
+    ghost.innerHTML=other.innerHTML;ghost.title=other.title;ghost.dataset.ghostFor=other.dataset.role;
+    roleBox.append(ghost,roles.find(b=>Number(b.dataset.role)===active),other);
     roles.forEach(b=>{const yes=Number(b.dataset.role)===active;b.classList.toggle('is-selected',yes);b.setAttribute('aria-pressed',String(yes));b.tabIndex=yes?0:-1;
       const inner=$('.ms-role-inner',b);inner.style.animation='none';void inner.offsetWidth;inner.style.animation='';
     });
@@ -122,6 +126,7 @@
     if(performance.now()-lastSwipe<400)return;
     const next=sequence.indexOf(Number(b.dataset.role));if(next===position)cycle(1,true);else selectRole(next,next<position?'previous':'next',true);
   }));
+  ghost.addEventListener('click',()=>{if(performance.now()-lastSwipe<400)return;selectRole(sequence.indexOf(Number(ghost.dataset.ghostFor)),'previous',true);});
   roleBox.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1,true);}});
   [roleBox,description].forEach(el=>{el.addEventListener('mouseenter',()=>roleHover=true);el.addEventListener('mouseleave',()=>roleHover=false);});
   roleBox.addEventListener('focusin',()=>roleFocus=true);roleBox.addEventListener('focusout',()=>setTimeout(()=>roleFocus=roleBox.contains(document.activeElement),0));
