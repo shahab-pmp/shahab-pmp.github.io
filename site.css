@@ -1,12 +1,12 @@
 /* == tokens.css == */
 :root {
---brand-ivory:#FFFFFF; --brand-black:#0A0A0B; --brand-lime:#00b5ff; --brand-lime-hover:#0098e0; --brand-lime-wash:#E1F5FF;
+--brand-ivory:#FFFFFF; --brand-black:#0A0A0B; --brand-lime:#7F85F5; --brand-lime-hover:#4F52B2; --brand-lime-wash:#E8EBFA;
 --brand-transparent:transparent; --brand-dark-panel:#151618; --brand-inverse-muted:#A9ABAF; --brand-inverse-rule:#34486A;
 --brand-display:"Geist",sans-serif; --brand-body:"Inter",sans-serif;
 --neutral-3:#F2F7F5; --neutral-10:#DEE8E3; --neutral-65:#586A62;
 --tone-black-10:rgba(13,15,23,.10); --tone-black-40:rgba(13,15,23,.40);
 --reference-white:#FFFFFF; --reference-ink:#0A0A0B; --reference-text:#1B2924; --reference-muted:#586A62; --reference-panel:#F2F7F5; --reference-rule:#DEE8E3;
---reference-purple:#E1F5FF; --reference-peach:#E4F8F9; --reference-blue:#E4F8F9; --reference-green:#E1F5FF;
+--reference-purple:#E8EBFA; --reference-peach:#E4F8F9; --reference-blue:#E4F8F9; --reference-green:#E8EBFA;
 }
 /* == styles.css == */
 .bricolage_grotesque_1b97ba4b-module__NjNj1a__variable{--font-bricolage:"Bricolage Grotesque", "Bricolage Grotesque Fallback"}
@@ -364,7 +364,7 @@ body,button,input,textarea { font-variant-ligatures:none; font-feature-settings:
 .ms-foundation-mark { position:relative; flex:0 0 88px; height:88px; border-radius:24px; display:grid; place-items:center; background:var(--reference-ink); color:white; box-shadow:0 7px 0 #E1E2E4,0 14px 24px #0D0F1710; transform:rotate(-5deg); transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s; }
 .ms-foundation:hover .ms-foundation-mark { transform:rotate(0) translateY(-3px); box-shadow:0 7px 0 #E1E2E4,0 18px 30px #0D0F1718; }
 .ms-foundation-mark>span { font-family:var(--brand-display); font-size:28px; font-weight:650; letter-spacing:-.04em; }
-.ms-foundation-mark svg { position:absolute; width:23px; height:23px; right:-7px; bottom:-5px; padding:4px; background:var(--reference-green); color:#1F5FA8; border:2px solid white; border-radius:50%; }
+.ms-foundation-mark svg { position:absolute; width:23px; height:23px; right:-7px; bottom:-5px; padding:4px; background:var(--reference-green); color:#444791; border:2px solid white; border-radius:50%; }
 .ms-foundation-copy { min-width:0; }
 .ms-foundation-copy h3 { margin:0 0 10px; font-size:clamp(22px,2.3vw,30px); letter-spacing:-.035em; font-weight:600; line-height:1.2; color:var(--reference-ink); }
 .ms-foundation-copy>p:last-child { color:var(--reference-muted); font-size:14px; line-height:1.7; }
@@ -449,8 +449,8 @@ main>section:not(.ms-hero) { padding-block:64px; scroll-margin-top:68px; }
 @media(prefers-reduced-motion:reduce) { .ms-project-card,.ms-social-links a{ transition:none; } }
 /* == navigator-theme.css == */
 :root {
---navigator-mint:#00b5ff; --navigator-cyan:#0FCCD8;
---action-ink:var(--navigator-mint); --action-wash:#E1F5FF;
+--navigator-mint:#7F85F5; --navigator-cyan:#A6AAF8;
+--action-ink:var(--navigator-mint); --action-wash:#E8EBFA;
 --reference-muted:#586A62; --focus-ring:#087C70;
 }
 html { accent-color:var(--action-ink); }
@@ -466,17 +466,17 @@ html,body { color:var(--reference-text); }
 .ms-navigator-needle { transform-origin:12px 12px; transform:rotate(calc(var(--navigator-turn,0deg) + var(--navigator-hover,0deg))); transition:transform .55s cubic-bezier(.22,1.4,.4,1); }
 .ms-brand:hover .ms-navigator-needle,.ms-brand:focus-visible .ms-navigator-needle { --navigator-hover:24deg; }
 .ms-button,[data-palette-primary],.ms-footer [data-palette-primary] { background:var(--navigator-mint) !important; color:var(--reference-ink) !important; border-color:var(--navigator-mint) !important; }
-.ms-button:hover,[data-palette-primary]:hover,.ms-footer [data-palette-primary]:hover { background:#0098e0 !important; color:var(--reference-ink) !important; border-color:#0098e0 !important; }
+.ms-button:hover,[data-palette-primary]:hover,.ms-footer [data-palette-primary]:hover { background:#4F52B2 !important; color:var(--reference-ink) !important; border-color:#4F52B2 !important; }
 .ms-button:focus-visible,[data-palette-primary]:focus-visible { outline-color:var(--focus-ring); }
 .ms-filters button[aria-pressed="true"] { background:var(--reference-ink); color:var(--navigator-mint); }
 .ms-resume,.ms-mobile-menu>summary { background:var(--reference-panel); }
 .ms-role { color:var(--reference-ink); }
-.ms-role[data-role="0"] { --role-colour:#E1F5FF; }
+.ms-role[data-role="0"] { --role-colour:#E8EBFA; }
 .ms-role[data-role="1"] { --role-colour:#E4F8F9; }
-.ms-role[data-role="2"] { --role-colour:#E1F5FF; }
+.ms-role[data-role="2"] { --role-colour:#E8EBFA; }
 .ms-role.is-selected { box-shadow:inset 0 0 0 1px #BCD3EA; }
 .ms-tool-cluster-0 p,.ms-tool-cluster-2 p { background:#E4F8F9; color:#225D62; }
-.ms-tool-cluster-1 p,.ms-tool-cluster-3 p { background:#E1F5FF; color:#255D45; }
+.ms-tool-cluster-1 p,.ms-tool-cluster-3 p { background:#E8EBFA; color:#255D45; }
 .ms-tool-cluster .ms-tool-icon { background:#E7F8FA; border-color:#DDEEEF; }
 .ms-tool-badge { border-color:var(--reference-rule); }
 .ms-foundation-mark { background:var(--reference-ink); }
@@ -582,7 +582,7 @@ color-scheme:dark;
 --reference-panel:var(--section-bg); --reference-rule:#262C3C;
 --neutral-3:var(--section-bg); --neutral-10:#262C3C; --neutral-65:var(--page-muted);
 --ms-panel:var(--surface-dark); --ms-text-muted:var(--page-muted); --ms-rule:#262C3C;
---action-ink:#4CC9FF; --action-wash:#222326; --focus-ring:#00b5ff;
+--action-ink:#9EA2F8; --action-wash:#222326; --focus-ring:#7F85F5;
 --reference-header-float:rgba(18,18,18,.96); --reference-header-shadow:rgba(0,0,0,.25);
 }
 html,body,.ms-page-shell { background:var(--page-bg); color:var(--page-text); }
@@ -626,7 +626,7 @@ color-scheme:light;
 --reference-panel:var(--section-bg); --reference-rule:#DEE8E3;
 --neutral-3:var(--section-bg); --neutral-10:#DEE8E3; --neutral-65:var(--page-muted);
 --ms-text-muted:var(--page-muted); --ms-rule:#DEE8E3;
---action-ink:var(--navigator-mint); --action-wash:#E1F5FF; --focus-ring:#087C70;
+--action-ink:var(--navigator-mint); --action-wash:#E8EBFA; --focus-ring:#087C70;
 --reference-header-float:rgba(255,255,255,.96); --reference-header-shadow:rgba(0,0,0,.04);
 }
 :root[data-theme="light"] .ms-header { border-bottom-color:#DEE8E3; }
@@ -653,7 +653,7 @@ body,.ms-page-shell,main>section,.ms-header,.ms-brand,.ms-brand-period,.ms-hero 
 --ms-panel:#FFFFFF;
 }
 :root[data-theme="light"] :is(.ms-experience-card,.ms-card-face,.ms-foundation,.ms-credential,.ms-learning li,.ms-project-card,.ms-service-card,.ms-personal-note,.ms-personal-photo,.ms-note-card,.ms-skill,.ms-desktop-nav,.ms-resources>div,.ms-mobile-menu nav,.ms-search-dialog,.ms-tool-badge) {
---action-ink:var(--navigator-mint); --action-wash:#E1F5FF;
+--action-ink:var(--navigator-mint); --action-wash:#E8EBFA;
 }
 :root[data-theme="light"] :is(.ms-experience-card,.ms-foundation,.ms-credential,.ms-project-card,.ms-service-card,.ms-personal-note,.ms-personal-photo,.ms-note-card,.ms-footer-panel) { box-shadow:0 8px 26px #0A0A0B09; }
 :root[data-theme="light"] :is(.ms-credential,.ms-project-card,.ms-service-card):hover,
@@ -672,17 +672,17 @@ body,.ms-page-shell,main>section,.ms-header,.ms-brand,.ms-brand-period,.ms-hero 
 :root[data-theme="light"] .ms-desktop-nav>a[aria-current],
 :root[data-theme="light"] .ms-resources[open]>summary,
 :root[data-theme="light"] .ms-mobile-menu nav a:hover,
-:root[data-theme="light"] .ms-resources a:hover { background:#E1F5FF; color:var(--navigator-mint); }
+:root[data-theme="light"] .ms-resources a:hover { background:#E8EBFA; color:var(--navigator-mint); }
 :root[data-theme="light"] .ms-icon-button{ background:#FFFFFF; border:1px solid #CDDFD4; color:#1B2924; }
-:root[data-theme="light"] :is(.ms-icon-button,.ms-flip-button,.ms-theme-toggle,.ms-outline-button,.ms-resume,.ms-mobile-menu>summary,.ms-project-pause,.ms-motion-toggle):hover { background:#E1F5FF; color:var(--navigator-mint); border-color:#A4C4B3; }
-:root[data-theme="light"] .ms-role.is-selected { background:#E1F5FF; color:var(--navigator-mint); box-shadow:inset 0 0 0 1px #BCD7C8; }
+:root[data-theme="light"] :is(.ms-icon-button,.ms-flip-button,.ms-theme-toggle,.ms-outline-button,.ms-resume,.ms-mobile-menu>summary,.ms-project-pause,.ms-motion-toggle):hover { background:#E8EBFA; color:var(--navigator-mint); border-color:#A4C4B3; }
+:root[data-theme="light"] .ms-role.is-selected { background:#E8EBFA; color:var(--navigator-mint); box-shadow:inset 0 0 0 1px #BCD7C8; }
 :root[data-theme="light"] .ms-filters button[aria-pressed="true"] { color:#0A0A0B; }
-:root[data-theme="light"] .ms-filters button:not([aria-pressed="true"]):hover { background:#E1F5FF; }
+:root[data-theme="light"] .ms-filters button:not([aria-pressed="true"]):hover { background:#E8EBFA; }
 :root[data-theme="light"] .ms-search-dialog::backdrop { background:rgba(17,28,26,.28); }
 :root[data-theme="light"] .ms-search-dialog input { border-color:#BCD7C8; caret-color:var(--navigator-mint); }
 :root[data-theme="light"] .ms-search-dialog input::placeholder { color:#586A62; }
 :root[data-theme="light"] .ms-search-results a:hover,
-:root[data-theme="light"] .ms-search-results a:focus-visible { background:#E1F5FF; color:var(--navigator-mint); }
+:root[data-theme="light"] .ms-search-results a:focus-visible { background:#E8EBFA; color:var(--navigator-mint); }
 .ms-process-card h3 { color:var(--on-surface); }
 .ms-process-card p { color:var(--on-surface-muted); }
 :root[data-theme="light"] .ms-process-card { background:#FFFFFF; border:1px solid #D5E1DA; box-shadow:0 8px 26px #0A0A0B09; }
@@ -690,10 +690,10 @@ body,.ms-page-shell,main>section,.ms-header,.ms-brand,.ms-brand-period,.ms-hero 
 :root[data-theme="light"] .ms-process-card p { color:#465E51; }
 :root[data-theme="light"] .ms-footer-content h2 { color:#1B2924; }
 :root[data-theme="light"] .ms-copy-button { color:#1B2924; border-color:#BCD7C8; }
-:root[data-theme="light"] .ms-copy-button:hover { background:#E1F5FF; color:var(--navigator-mint); border-color:#A4C4B3; }
+:root[data-theme="light"] .ms-copy-button:hover { background:#E8EBFA; color:var(--navigator-mint); border-color:#A4C4B3; }
 :root[data-theme="light"] .ms-copy-button.is-copied { color:var(--navigator-mint); }
 :root[data-theme="light"] .ms-social-links a { color:#1B2924; border-color:#CDDFD4; }
-:root[data-theme="light"] .ms-social-links a:hover { color:var(--navigator-mint); background:#E1F5FF; border-color:#A4C4B3; }
+:root[data-theme="light"] .ms-social-links a:hover { color:var(--navigator-mint); background:#E8EBFA; border-color:#A4C4B3; }
 :root[data-theme="light"] .ms-footer-meta>a:hover { color:var(--navigator-mint); }
 :root[data-theme="light"] :is(.ms-experience-card,.ms-foundation,.ms-credential,.ms-project-card,.ms-service-card,.ms-personal-note,.ms-note-card,.ms-skill,.ms-desktop-nav,.ms-resources,.ms-mobile-menu nav,.ms-search-dialog,.ms-footer-panel) :is(a,button,summary,input,[tabindex]):focus-visible { outline-color:#087C70; }
 :root[data-theme="light"] .ms-skill summary::after { color:var(--navigator-mint); }
@@ -748,7 +748,7 @@ border-radius:999px;
 text-decoration:none;
 }
 :root[data-theme] :is(button:not(.ms-name-surprise),.ms-button,.ms-outline-button,.ms-resume,.ms-icon-button,.ms-record-document,.ms-credential-link,.ms-project-link,.ms-social-links a,.ms-mobile-menu>summary):hover {
-background:#4CC9FF !important;
+background:#9EA2F8 !important;
 color:#0A0A0B !important;
 }
 :root[data-theme] :is(.ms-record-document,.ms-credential-link,.ms-project-link,.ms-social-links a,.ms-text-button) { padding:10px 18px; min-height:44px; }
@@ -904,16 +904,16 @@ border:1px solid color-mix(in srgb,var(--navigator-mint) 32%,transparent);
 background:var(--navigator-mint); color:var(--reference-ink,#08090B); border:0; cursor:default;
 transition:background-color .18s ease-out;
 }
-@media(hover:hover) and (pointer:fine) { .ms-skill-chips li:hover { background:#0098e0; } }
+@media(hover:hover) and (pointer:fine) { .ms-skill-chips li:hover { background:#4F52B2; } }
 :root[data-theme] #capabilities .ms-skill {
 background:#151A26; border:1px solid #262C3C; border-radius:20px; padding:0 22px; color:#F2F8FF;
 transition:background-color .3s ease,border-color .3s ease,box-shadow .35s ease,transform .35s cubic-bezier(.16,1,.3,1);
 }
 :root[data-theme] #capabilities .ms-skill summary { color:#F2F8FF; padding:22px 0; }
 @media(hover:hover) and (pointer:fine) {
-:root[data-theme] #capabilities .ms-skill:not([open]):hover { border-color:var(--navigator-mint); transform:translateY(-3px); box-shadow:0 12px 28px #00b5ff26; }
+:root[data-theme] #capabilities .ms-skill:not([open]):hover { border-color:var(--navigator-mint); transform:translateY(-3px); box-shadow:0 12px 28px #7F85F526; }
 }
-:root[data-theme] #capabilities .ms-skill[open] { background:#050506; border-color:var(--navigator-mint); box-shadow:inset 3px 0 0 var(--navigator-mint),0 14px 34px #00b5ff1f; }
+:root[data-theme] #capabilities .ms-skill[open] { background:#050506; border-color:var(--navigator-mint); box-shadow:inset 3px 0 0 var(--navigator-mint),0 14px 34px #7F85F51f; }
 :root[data-theme] #capabilities .ms-skill summary::after,
 :root[data-theme] #capabilities .ms-skill[open] summary::after {
 content:""; width:32px; height:32px; border-radius:50%; font-size:0; color:transparent;
@@ -931,12 +931,12 @@ var(--navigator-mint);
 transform:rotate(180deg);
 }
 @media(hover:hover) and (pointer:fine) {
-:root[data-theme] #capabilities .ms-skill summary:hover::after { box-shadow:0 0 0 6px #00b5ff33; }
+:root[data-theme] #capabilities .ms-skill summary:hover::after { box-shadow:0 0 0 6px #7F85F533; }
 }
 @media(prefers-reduced-motion:reduce) { :root[data-theme] #capabilities .ms-skill,:root[data-theme] #capabilities .ms-skill summary::after { transition:none; } }
 :root[data-theme="light"] #capabilities .ms-skill { background:#FFFFFF; border-color:#DEE8E3; color:#0D1623; }
 :root[data-theme="light"] #capabilities .ms-skill summary { color:#0D1623; }
-:root[data-theme="light"] #capabilities .ms-skill[open] { background:#FFFFFF; border-color:var(--navigator-mint); box-shadow:inset 3px 0 0 var(--navigator-mint),0 14px 34px #00b5ff1f; }
+:root[data-theme="light"] #capabilities .ms-skill[open] { background:#FFFFFF; border-color:var(--navigator-mint); box-shadow:inset 3px 0 0 var(--navigator-mint),0 14px 34px #7F85F51f; }
 :root[data-theme] #capabilities .ms-skill,
 :root[data-theme] #capabilities .ms-skill[open],
 :root[data-theme="light"] #capabilities .ms-skill,
@@ -964,7 +964,7 @@ transition:transform .45s cubic-bezier(.16,1,.3,1),background-color .3s ease;
 :root[data-theme] #capabilities .ms-skill,
 :root[data-theme] :is(.ms-experience-card,.ms-card-face,.ms-foundation,.ms-credential,.ms-project-card,.ms-service-card,.ms-personal-note,.ms-personal-photo,.ms-note-card,.ms-footer-panel,.ms-process-card) { border-radius:var(--tile-radius); }
 :root[data-theme] .ms-project-card img { border-radius:calc(var(--tile-radius) - 12px); }
-:root { --ms-toggle-icon:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%2300b5ff%22/><stop offset=%221%22 stop-color=%22%23005eff%22/></linearGradient></defs><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22url(%23g)%22/><path d=%22M19 26l13 13 13-13%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>"); }
+:root { --ms-toggle-icon:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%237F85F5%22/><stop offset=%221%22 stop-color=%22%235B5FC7%22/></linearGradient></defs><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22url(%23g)%22/><path d=%22M19 26l13 13 13-13%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>"); }
 :root[data-theme] #capabilities .ms-skill summary::after,:root[data-theme] #capabilities .ms-skill[open] summary::after{
 content:""; display:block; flex-shrink:0; width:36px; height:36px; border-radius:0; font-size:0; color:transparent;
 background:var(--ms-toggle-icon) center/contain no-repeat; box-shadow:none;
@@ -1029,7 +1029,7 @@ text-underline-offset:3px;
 .ms-hero .ms-button:not(:disabled):hover svg,.ms-footer-actions a:hover svg { transform:none; animation:ms-slime-wobble .65s ease-out both; }
 }
 .ms-info-card-link.ms-gooey-action { padding:0 22px; border-radius:999px; background:var(--navigator-mint); color:var(--brand-black,#0A0A0B); text-decoration:none; font-weight:500; justify-content:center; align-self:flex-start; }
-:root { --btn-from:#00b5ff; --btn-to:#005eff; }
+:root { --btn-from:#7F85F5; --btn-to:#5B5FC7; }
 html:root body .ms-gooey-action { position:relative; isolation:isolate; overflow:hidden; cursor:pointer; user-select:none;
 transition:box-shadow .3s,transform .3s !important; animation:none; }
 html:root body .ms-gooey-action::before { content:""; display:block; position:absolute; inset:0; width:auto; height:auto; z-index:-1; pointer-events:none;
@@ -1081,7 +1081,7 @@ html:root body .ms-resources>summary[aria-current],html:root body .ms-resources 
 { background:linear-gradient(45deg,var(--btn-from),var(--btn-to)) !important; color:#fff !important; }
 }
 html:root body .ms-learning li>svg { width:24px; height:24px; stroke-width:1.5; }
-html:root body .ms-learning li>svg { width:42px; height:42px; padding:9px; box-sizing:border-box; border-radius:50%; background:#00b5ff; color:#0A0A0B; stroke-width:1.9; }
+html:root body .ms-learning li>svg { width:42px; height:42px; padding:9px; box-sizing:border-box; border-radius:50%; background:#7F85F5; color:#0A0A0B; stroke-width:1.9; }
 html:root body .ms-roles { display:flex; width:fit-content; margin-inline:auto; padding:6px; gap:6px; min-height:0; border-radius:999px; background:#131827; border:0; outline:0; box-shadow:none; }
 html:root[data-theme] body .ms-roles .ms-role { height:44px; min-width:44px; border:0 !important; }
 html:root[data-theme] body .ms-roles .ms-role.is-selected { width:auto; padding-inline:20px; }
@@ -1113,14 +1113,14 @@ html:root[data-theme] body #capabilities .ms-skill ul { display:flex; flex-wrap:
 html:root[data-theme] body #capabilities .ms-skill li { display:inline-flex; align-items:center; gap:9px; padding:9px 16px; border-radius:999px; background:#262C3D !important; color:#E6E7EA !important; font-size:14px; font-weight:500; }
 html:root[data-theme] body #capabilities .ms-skill li::before { content:""; width:7px; height:7px; border-radius:50%; background:linear-gradient(45deg,var(--btn-from),var(--btn-to)); flex-shrink:0; }
 html:root body #capabilities .ms-tool-cluster>p { display:inline-flex; align-items:center; background:transparent !important; color:#9A9CA1 !important; padding:0 !important; font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; box-shadow:none !important; margin-bottom:14px; }
-html:root body #capabilities .ms-tool-cluster>p::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(0,181,255,.18); flex-shrink:0; }
+html:root body #capabilities .ms-tool-cluster>p::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(127,133,245,.18); flex-shrink:0; }
 html:root body .ms-project-card h3 { font-size:24px; line-height:1.2; font-weight:600; }
 html:root body .ms-project-visual>span { display:inline-flex; align-items:center; font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#9A9CA1; }
-html:root body .ms-project-visual>span::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(0,181,255,.18); flex-shrink:0; }
+html:root body .ms-project-visual>span::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(127,133,245,.18); flex-shrink:0; }
 html:root body .ms-project-card>p { font-size:16px; line-height:1.55; color:#A9ABAF; }
 html:root body .ms-info-card h3 { font-size:26px; line-height:1.15; font-weight:600; text-wrap:balance; }
 html:root body .ms-info-card-footer>span { display:inline-flex; align-items:center; font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#9A9CA1; }
-html:root body .ms-info-card-footer>span::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(0,181,255,.18); flex-shrink:0; }
+html:root body .ms-info-card-footer>span::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(127,133,245,.18); flex-shrink:0; }
 html:root body .ms-foundation-copy h3 { font-weight:600; }
 html:root body .ms-foundation-copy p { color:#fff; font-weight:600; font-size:15px; }
 html:root body .ms-foundation-place { color:#A9ABAF; font-weight:400; }
@@ -1131,12 +1131,12 @@ html:root body #philosophy .ms-process-card h3::before { content:"Step 0" counte
 html:root body .ms-foundation-place { margin-left:0; }
 html:root body .ms-reference-eyes { display:none !important; }
 html:root[data-theme] body .ms-foundation-copy .ms-foundation-dates { display:inline-flex; align-items:center; margin:0 0 12px; padding:0 !important; font-size:12px !important; font-weight:600 !important; letter-spacing:.09em; text-transform:uppercase; color:#9A9CA1 !important; background:transparent !important; }
-html:root[data-theme] body .ms-foundation-copy .ms-foundation-dates::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(0,181,255,.18); flex-shrink:0; }
+html:root[data-theme] body .ms-foundation-copy .ms-foundation-dates::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(127,133,245,.18); flex-shrink:0; }
 html:root body .ms-foundation-copy h3 { font-size:28px; line-height:1.15; margin-bottom:12px; }
 .ms-language-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; max-width:1240px; margin-inline:auto; }
 .ms-language-card { display:flex; flex-direction:column; gap:14px; padding:34px 36px 36px; border-radius:var(--tile-radius,32px); background:#151A26; }
 .ms-language-level { display:inline-flex; align-items:center; margin:0; font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#9A9CA1; }
-.ms-language-level::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(0,181,255,.18); flex-shrink:0; }
+.ms-language-level::before { content:""; width:8px; height:8px; margin-right:9px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(127,133,245,.18); flex-shrink:0; }
 .ms-language-card h3 { margin:0; font-size:30px; line-height:1.15; font-weight:600; color:#fff; }
 .ms-language-meter { display:flex; gap:6px; margin-top:8px; }
 .ms-language-meter span { width:34px; height:6px; border-radius:6px; background:#2D3447; }
@@ -1210,7 +1210,7 @@ html:root body .ms-cert-badge img { display:block; width:150px; height:150px; ob
 html:root body .ms-cert-badge:hover img { transform:scale(1.04); }
 html:root body .ms-cert-card h3 { margin:22px 0 10px; font-size:26px; line-height:1.25; font-weight:600; letter-spacing:-.02em; color:#fff; }
 html:root body .ms-cert-issuer { display:inline-flex; align-items:center; gap:9px; margin:0; font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#9A9CA1; }
-html:root body .ms-cert-issuer::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(0,181,255,.18); }
+html:root body .ms-cert-issuer::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--btn-from); box-shadow:0 0 0 4px rgba(127,133,245,.18); }
 html:root body .ms-cert-verified { margin:14px 0 26px; font-size:15px; font-weight:600; color:#34D399; }
 html:root body .ms-cert-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 html:root body .ms-cert-actions a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 20px; border-radius:999px; font-size:15px; font-weight:600; text-decoration:none; }
@@ -1366,7 +1366,7 @@ background-image:linear-gradient(to bottom,var(--page-bg) 0,transparent 44px,tra
 [data-hero="2"] #top .ms-hero-photo img { transform-origin:50% 100%; transform:translate(6%,0) scale(1.2); -webkit-mask-image:linear-gradient(#000 89%,transparent 100%); mask-image:linear-gradient(#000 89%,transparent 100%); }
 
 /* == cut-corner-design.css == Cut-Corner Tech look (chosen 2026-12-17). The rounded version is backed up in design-backups/rounded-design-2026-12-17. */
-html:root { --cc-big:24px; --cc-mid:14px; --cc-btn:10px; --cc-chip:8px; --cc-accent:#0A8CFF; }
+html:root { --cc-big:24px; --cc-mid:14px; --cc-btn:10px; --cc-chip:8px; --cc-accent:#6A6FDA; }
 @media(max-width:767px) { html:root { --cc-big:18px; --cc-mid:12px; } }
 /* no rounding anywhere, except the navigator brand mark */
 html:root body *:not(.ms-navigator):not(.ms-navigator *),html:root body *::before,html:root body *::after { border-radius:0 !important; }
@@ -1384,16 +1384,18 @@ html:root body .ms-tool-badge,html:root body .ms-foundation-dates,html:root body
 /* round icons become squares with cut corners */
 html:root body .ms-gooey-icon,html:root body .ms-search-button,html:root body .ms-meet-icon,html:root body .ms-tool-icon { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important; overflow:hidden !important; }
 html:root body .ms-process-card .ms-gooey-icon>img { transform:scale(1.46) !important; }
-html:root { --ms-toggle-icon:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%2300b5ff%22/><stop offset=%221%22 stop-color=%22%23005eff%22/></linearGradient></defs><polygon points=%220,0 52,0 64,12 64,64 12,64 0,52%22 fill=%22url(%23g)%22/><path d=%22M19 26l13 13 13-13%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225.5%22 stroke-linecap=%22square%22/></svg>"); }
+html:root { --ms-toggle-icon:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%237F85F5%22/><stop offset=%221%22 stop-color=%22%235B5FC7%22/></linearGradient></defs><polygon points=%220,0 52,0 64,12 64,64 12,64 0,52%22 fill=%22url(%23g)%22/><path d=%22M19 26l13 13 13-13%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225.5%22 stroke-linecap=%22square%22/></svg>"); }
 /* section titles: flat underline bar and a code-style marker */
-html:root body .ms-section-title>h2::before { content:"// "; color:#00B5FF; font-weight:400; letter-spacing:-.06em; margin-right:.12em; }
+html:root body .ms-section-title>h2::before { content:"// "; color:#7F85F5; font-weight:400; letter-spacing:-.06em; margin-right:.12em; }
 /* keyboard focus stays visible inside the cut shapes */
 html:root body :is(.ms-gooey-action,.ms-desktop-nav a,.ms-skill summary,.ms-tool-badge):focus-visible { outline:2px solid #FFFFFF !important; outline-offset:-4px !important; }
 /* no underline bar under section headings */
 html:root body .ms-section-title>h2::after,html:root body .ms-footer h2::after { content:none !important; display:none !important; }
 /* "Always building" award icons: cut-corner blue squares like the other icons */
-html:root body .ms-learning li>svg { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important; background:linear-gradient(135deg,#00B5FF,#005EFF) !important; color:#FFFFFF !important; }
+html:root body .ms-learning li>svg { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)) !important; background:linear-gradient(135deg,#7F85F5,#5B5FC7) !important; color:#FFFFFF !important; }
 /* experience filter: short company names on small phones */
 @media(max-width:520px) { html:root body .ms-filter-long { display:none; } }
 /* navigator logo (cut-corner tile, blue band, ring round the needle): no backing disc, outline or shadow anywhere it appears */
 html:root body :is(.ms-navigator,.ms-loader-logo,.ms-footer-name img) { border-radius:0 !important; outline:0 !important; background:transparent !important; box-shadow:none !important; }
+/* Teams indigo: white text on every filled button (Teams style, better contrast than dark text) */
+html:root body :is(.ms-button,[data-palette-primary],.ms-footer [data-palette-primary]),html:root body :is(.ms-button,[data-palette-primary]):hover { color:#FFFFFF !important; }
